@@ -18,6 +18,10 @@ struct SysctlValueParams
 
     /// Regex that the value of sysctl has to match
     Pattern value;
+
+    /// Whether to also check stored sysctl configuration files (default: true)
+    /// When false, only the runtime value in /proc/sys is checked
+    Optional<bool> checkConfigFile;
 };
 
 Result<Status> AuditSysctlValue(const SysctlValueParams& params, IndicatorsTree& indicators, ContextInterface& context);
